@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructivo WhatsApp Business por MarCar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors for MarCar */
+            --brand-primary: #1A3636;
+            /* Deep forest/ocean */
+            --brand-secondary: #D67D3E;
+            /* Earthy orange/terracotta */
+            --brand-accent: #405D72;
+            /* Slate blue */
+            --brand-light: #F7F7F7;
+            /* Off white */
+            --brand-dark: #0f1f1f;
+
+            /* WhatsApp Specific Accent */
+            --wa-green: #25D366;
+
+            --text-main: #2C3E50;
+            --text-light: #7F8C8D;
+            --bg-color: #F0F3F4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Hero Header with Brand Image */
+        header {
+            position: relative;
+            background-color: var(--brand-dark);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 6px solid var(--wa-green);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            opacity: 0.95;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-intro {
+            max-width: 1000px;
+            margin: -3rem auto 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .brand-intro img {
+            border-radius: 8px;
+            width: 40%;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-intro-text h2 {
+            color: var(--brand-primary);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            border-left: 6px solid var(--wa-green);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-left-color: var(--brand-secondary);
+        }
+
+        .section h2 {
+            color: var(--brand-primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h2 span {
+            background-color: var(--wa-green);
+            color: white;
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .text-content ul {
+            list-style-type: none;
+        }
+
+        .text-content li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .text-content li::before {
+            content: '➜';
+            position: absolute;
+            left: 0;
+            color: var(--wa-green);
+            font-weight: bold;
+        }
+
+        .text-content h3 {
+            color: var(--brand-accent);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--brand-light);
+            padding-bottom: 5px;
+        }
+
+        .image-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .image-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+            transition: transform 0.4s ease;
+        }
+
+        .image-content img:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            position: relative;
+        }
+
+        .tips-card {
+            background-color: var(--brand-primary);
+            color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            box-shadow: 0 10px 25px rgba(26, 54, 54, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .tips-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--wa-green);
+        }
+
+        .tips-card ul li {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tips-card ul li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--wa-green);
+        }
+
+        .support-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            border-left: 6px solid var(--brand-secondary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .support-card h3 {
+            color: var(--brand-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .content-grid,
+            .brand-intro {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+
+            .brand-intro img {
+                width: 100%;
+            }
+
+            .image-content {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            header {
+                padding: 4rem 1.5rem 6rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="../MarCar_14x7_09_2022ok@4x-100.jpg" alt="Fondo MarCar" class="header-bg">
+        <div class="header-content">
+            <h1>Instructivo de WhatsApp Business</h1>
+            <p>Un manual paso a paso creado por MarCar para que profesionalices tu atención al cliente y generes más
+                ventas.</p>
+        </div>
+    </header>
+
+    <div class="brand-intro">
+        <img src="../MarCar_photo_5084784663767132296_y.jpg" alt="Agencia MarCar">
+        <div class="brand-intro-text">
+            <h2>Impulsa tu negocio con MarCar</h2>
+            <p>Desde <strong>MarCar</strong> sabemos que WhatsApp Business es una herramienta esencial y gratuita
+                diseñada para automatizar procesos y profesionalizar tu servicio. A continuación, te presentamos las
+                principales ventajas ilustradas paso a paso para que saques el máximo provecho.</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Step 1 -->
+        <div class="section">
+            <h2><span>1</span> Perfil de Empresa Profesional 🏢</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Olvídate del perfil común. Con WhatsApp Business podrás dar una primera impresión impecable,
+                        aportando confianza al turista. Aquí puedes agregar toda la información esencial de contacto.
+                    </p>
+                    <ul>
+                        <li><strong>Datos clave:</strong> Dirección exacta en el mapa, horarios de atención
+                            (abierto/cerrado), enlace a redes sociales, sitio web y un correo electrónico.</li>
+                        <li><strong>Descripción:</strong> Un resumen breve de quiénes son y qué aventura ofrecen.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <img src="Screenshot_02_Perfil_WhatsAppBusiness.jpg" alt="Perfil">
+                    <img src="Screenshot_04_QR_WhatsAppBusiness.jpg" alt="Datos Clave">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="section">
+            <h2><span>2</span> Catálogo de Productos y Servicios 🛒</h2>
+            <div class="content-grid">
+                <div class="image-content">
+                    <img src="Screenshot_03_Perfil_WhatsAppBusiness.jpg" alt="Catálogo">
+                    <img src="Screenshot_07_Destacados_WhatsAppBusiness.jpg" alt="Destacados">
+                </div>
+                <div class="text-content">
+                    <p>Tus experiencias, al alcance de un clic. Con el catálogo, el turista puede revisar tu oferta
+                        directamente en WhatsApp.</p>
+                    <ul>
+                        <li><strong>Fotos atractivas:</strong> Puedes incluir fotos para cada servicio.</li>
+                        <li><strong>Precios e información:</strong> Detalla costos y descripciones.</li>
+                        <li><strong>Carrito de compra integrado:</strong> Los clientes pueden añadir los servicios que
+                            quieren y enviarte el pedido listo en un solo mensaje.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="section">
+            <h2><span>3</span> Mensajes de Ausencia y Bienvenida ⏱️</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Nunca más un cliente sentirá que "lo dejaron en visto". Las automatizaciones te permiten dar
+                        respuesta los 365 días del año de forma inmediata.</p>
+                    <ul>
+                        <li><strong>Mensaje de Bienvenida:</strong> Saluda de manera cálida a cada nuevo usuario que te
+                            escribe por primera vez (¡Puedes incluir un link directo al catálogo!).</li>
+                        <li><strong>Mensaje de Ausencia:</strong> Si te escriben fuera de horario, la aplicación les
+                            avisará cortésmente a qué hora vuelves a atender.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <img src="Screenshot_12_Herramientas_WhatsAppBusiness.jpg" alt="Automatización">
+                    <img src="Screenshot_13_Herramientas_WhatsAppBusiness.jpg" alt="Mensaje Bienvenida">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="section">
+            <h2><span>4</span> Respuestas Rápidas ⚡</h2>
+            <div class="content-grid">
+                <div class="image-content">
+                    <img src="Screenshot_14_Respuestas_Rapidas_WhatsAppBusiness.jpg" alt="Respuestas Rápidas">
+                    <img src="Screenshot_15_Respuestas_Rapidas_WhatsAppBusiness.jpg" alt="Atajos">
+                </div>
+                <div class="text-content">
+                    <p>¿Te hacen siempre las mismas preguntas? Ahorra incontables minutos configurando textos
+                        pre-armados.</p>
+                    <ul>
+                        <li>Escribe la diagonal "<strong>/</strong>" en el chat seguido de una palabra clave (ej:
+                            <em>/llegar</em>).
+                        </li>
+                        <li>Se enviará el texto completo e incluso con la ubicación del mapa sin tener que redactar todo
+                            de nuevo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="section">
+            <h2><span>5</span> Organización mediante Etiquetas 🏷️</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>Un salvavidas invaluable si manejas un alto volumen de conversaciones o tienes distintas personas
+                        tomando reservaciones.</p>
+                    <ul>
+                        <li>Asigna etiquetas con colores a cada chat (Por ejemplo: "Nuevo Cliente", "Pago Pendiente").
+                        </li>
+                        <li>Podrás ver un resumen de estado de cliente por colores en la vista general del chat,
+                            evitando que te olvides de cobrar o mandar un ticket.</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <img src="Screenshot_08_Etiquetas_WhatsAppBusiness.jpg" alt="Etiquetas">
+                    <img src="Screenshot_09_Nueva_Etiquetas_WhatsAppBusiness.jpg" alt="Organización">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips / Conclusion Section -->
+        <div class="tips-card">
+            <h3>La Herramienta Estrella del Crecimiento</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Migrar a <strong>WhatsApp Business</strong> es
+                uno de los primeros y más importantes pasos para consolidar tu negocio. No solo cambiará 100% de manera
+                positiva tu imagen de cara al turismo, sino que reducirá dramáticamente el tiempo operativo del equipo
+                de soporte. Al responder rápido y enviar la información clara en menos pasos, se eleva de forma natural
+                la tasa de conversión comercial.</p>
+        </div>
+
+        <!-- Support / Final Note Section from Creator -->
+        <div class="support-card">
+            <h3>¿Necesitas configurar algo más avanzado?</h3>
+            <p>Si quieres configurar chatbots, conectar WhatsApp con tu sitio web o necesitas asesoramiento estratégico,
+                <strong>el equipo de MarCar está siempre a tu disposición</strong> para ayudarte a seguir creciendo en
+                el mundo digital.
+            </p>
+        </div>
+
+    </div>
+</body>
+
+</html>
